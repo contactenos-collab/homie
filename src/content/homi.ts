@@ -5,16 +5,15 @@
 
 /** Número de WhatsApp Business en formato internacional SIN "+" ni espacios (ej. "34600000000").
  *  Vacío = PENDIENTE: los enlaces abren WhatsApp para elegir contacto. */
-import heroPhoto from "@/assets/hero-estudiantes.webp";
+import heroPhoto from "@/assets/hero-homi.webp";
 
-/** Foto de portada. PENDIENTE: sustituir por fotografía real de HOMI en Pamplona.
- *  Para cambiarla, cambia solo la ruta del import de arriba y pon isReal: true. */
+/** Foto de portada de HOMI. Para cambiarla, cambia solo la ruta del import de arriba. */
 export const heroImage = {
   src: heroPhoto,
-  width: 516,
-  height: 381,
-  alt: "Imagen ilustrativa de estudiantes en un piso compartido",
-  isReal: false,
+  width: 1200,
+  height: 900,
+  alt: "Estudiantes en la cocina de un piso compartido mientras una trabajadora de HOMI limpia la encimera",
+  isReal: true,
 };
 
 export const WHATSAPP_NUMBER = "34680991270";
