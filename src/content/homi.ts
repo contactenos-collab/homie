@@ -12,8 +12,8 @@ import heroPhoto from "@/assets/hero-estudiantes.webp";
 export const heroImage = { src: heroPhoto, width: 516, height: 381, alt: "Imagen ilustrativa de estudiantes en un piso compartido", isReal: false };
 
 export const WHATSAPP_NUMBER = "34680991270";
-export const CONTACT_EMAIL = ""; // PENDIENTE
-export const PRICES_VALIDATED = false; // Cambiar a true cuando Valeria apruebe las tarifas
+export const PHONE_NUMBER = "34680991270"; // Teléfono de la empresa (llamadas)
+export const CONTACT_EMAIL = "homipamplona2026@gmail.com";
 
 export const brand = {
   name: "HOMI",
@@ -69,26 +69,6 @@ export const services: {
   },
 ];
 
-export const plans = [
-  { id: "esencial", name: "HOMI ESENCIAL", price: 120, features: ["1 visita semanal de 2 h", "4 visitas al mes", "Aseo básico"] },
-  { id: "confort", name: "HOMI CONFORT", price: 172, features: ["1 visita semanal de 3 h", "4 visitas al mes", "Limpieza y organización"], featured: true },
-  { id: "integral", name: "HOMI INTEGRAL", price: 232, features: ["2 visitas semanales de 2 h", "8 visitas al mes", "Atención recurrente"] },
-];
-
-export const oneOffPrices = [
-  { label: "Limpieza 2 h", price: "32 €" },
-  { label: "Limpieza 3 h", price: "45 €" },
-  { label: "Limpieza 4 h", price: "60 €" },
-  { label: "Supermercado", price: "desde 18 €" },
-  { label: "Mandados", price: "desde 15 €" },
-  { label: "Cumpleaños", price: "desde 45 €" },
-  { label: "Compra y entrega de regalos", price: "desde 20 €" },
-  { label: "Preparación de apartamentos", price: "desde 65 €" },
-];
-
-export const pricesNote =
-  "Compras, regalos, materiales extraordinarios y desplazamientos especiales se cobran aparte.";
-
 export const benefits = [
   { title: "Atención personalizada", text: "Te conocemos y nos adaptamos a ti y a tu piso." },
   { title: "Flexibilidad", text: "Servicios puntuales o recurrentes, cuando los necesites." },
@@ -98,18 +78,17 @@ export const benefits = [
 
 export const steps = [
   { title: "Cuéntanos qué necesitas", text: "Limpieza, compras, gestiones o celebraciones: dinos el servicio, la ubicación y la fecha." },
-  { title: "Te confirmamos por WhatsApp", text: "Te confirmamos disponibilidad y precio antes de nada." },
+  { title: "Te confirmamos por WhatsApp", text: "Te confirmamos disponibilidad y condiciones antes de nada." },
   { title: "Nos encargamos", text: "HOMI realiza el servicio acordado y tú disfrutas de tu tiempo." },
 ];
 
 /** answer: null = PENDIENTE de aprobación por Valeria */
 export const faqs: { q: string; a: string | null }[] = [
   { q: "¿En qué zonas de Pamplona trabajáis?", a: null },
-  { q: "¿Puedo pedir una limpieza puntual sin contratar un plan?", a: "Sí. Puedes solicitar servicios puntuales por horas además de los planes mensuales." },
+  { q: "¿Puedo pedir una limpieza puntual?", a: "Sí. Puedes solicitar servicios puntuales cuando los necesites." },
   { q: "¿Podemos compartir el coste entre compañeros de piso?", a: null },
   { q: "¿Pueden contratar mis padres el servicio?", a: "Sí. Las familias pueden consultar y contratar servicios, siempre respetando la privacidad y el consentimiento del estudiante." },
   { q: "¿Cómo se pagan las compras del supermercado o los regalos?", a: null },
-  { q: "¿Cómo funcionan los planes mensuales?", a: "Incluyen un número fijo de visitas al mes según el plan elegido. Las condiciones detalladas están pendientes de publicación." },
   { q: "¿Con cuánta antelación tengo que reservar?", a: null },
   { q: "¿Qué pasa si necesito cancelar?", a: null },
   { q: "¿Cómo gestionáis las llaves y el acceso al piso?", a: null },

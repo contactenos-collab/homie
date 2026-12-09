@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { services, plans, oneOffPrices, pricesNote, steps, PRICES_VALIDATED } from "@/content/homi";
+import { services, steps } from "@/content/homi";
 import { serviceMessage } from "@/lib/whatsapp";
 import { WhatsAppButton, serviceIcons } from "./site";
 
@@ -26,47 +26,6 @@ export function ServiceCards({ detailed = false }: { detailed?: boolean }) {
           </article>
         );
       })}
-    </div>
-  );
-}
-
-export function PricesPendingNotice() {
-  if (PRICES_VALIDATED) return null;
-  return (
-    <p className="pending-tag !text-sm">Precios orientativos y preliminares, pendientes de validación. Confirmamos el presupuesto antes de cada servicio.</p>
-  );
-}
-
-export function PlanCards() {
-  return (
-    <div className="grid gap-5 md:grid-cols-3">
-      {plans.map((p) => (
-        <article key={p.id} className={`card-soft relative flex flex-col p-7 ${p.featured ? "ring-2 ring-accent" : ""}`}>
-          {p.featured && <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">Más completo en limpieza</span>}
-          <h3 className="text-xl font-semibold">{p.name}</h3>
-          <p className="mt-3 font-display text-5xl text-navy">{p.price} €<span className="text-base text-muted-foreground">/mes</span></p>
-          <ul className="mt-5 space-y-2">
-            {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />{f}</li>)}
-          </ul>
-          <div className="mt-auto pt-6">
-            <WhatsAppButton message={serviceMessage(`el plan ${p.name}`)} label="Consultar este plan" className="w-full text-sm" />
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-export function OneOffTable() {
-  return (
-    <div className="card-soft p-6">
-      <h3 className="text-xl font-semibold">Servicios puntuales</h3>
-      <dl className="mt-4 divide-y">
-        {oneOffPrices.map((o) => (
-          <div key={o.label} className="flex justify-between py-2.5"><dt>{o.label}</dt><dd className="font-bold text-navy">{o.price}</dd></div>
-        ))}
-      </dl>
-      <p className="mt-4 text-sm text-muted-foreground">{pricesNote}</p>
     </div>
   );
 }

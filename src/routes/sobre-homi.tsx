@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { meta, PageHero, PhotoPlaceholder } from "@/components/site";
+import { meta, PageHero } from "@/components/site";
 import { CtaBand } from "@/components/sections";
 import { brand } from "@/content/homi";
 
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/sobre-homi")({
     <>
       <PageHero eyebrow="Sobre HOMI" title={brand.emotional} />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-14 md:grid-cols-[2fr_3fr]">
-        <PhotoPlaceholder label="PENDIENTE: fotografía real de Valeria" />
+        <img src="/foto-valeria.jpeg" alt="Valeria, fundadora de HOMI en Pamplona" width={1024} height={1535} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-3xl bg-white object-cover object-top shadow-xl" />
         <div>
           <h2 className="text-4xl font-semibold">Hola, soy Valeria</h2>
           <p className="mt-5 text-lg leading-relaxed">Después de mi experiencia trabajando con estudiantes universitarios en Pamplona, decidí crear HOMI. Mi propósito es ayudar a quienes viven lejos de casa, ofreciendo soluciones prácticas para que su día a día sea más sencillo y agradable. Creo en el trabajo bien hecho, la confianza y la importancia de cuidar cada detalle.</p>

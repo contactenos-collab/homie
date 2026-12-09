@@ -27,7 +27,7 @@ export const Route = createFileRoute("/familias")({
           <h2 className="text-3xl font-semibold text-sun">Celebraciones a distancia</h2>
           <p className="mt-2 max-w-2xl">Con HOMI MOMENTS podéis preparar un cumpleaños, un regalo o una sorpresa aunque estéis a miles de kilómetros.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/planes" className="btn btn-accent">Quiero conocer los planes HOMI</Link>
+            <Link to="/servicios" className="btn btn-accent">Quiero conocer los servicios HOMI</Link>
             <WhatsAppButton message={serviceMessage("los servicios para familias de estudiantes")} />
           </div>
         </div>

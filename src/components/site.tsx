@@ -2,13 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, MessageCircle, Sparkles, ShoppingBasket, ClipboardCheck, Gift, Puzzle } from "lucide-react";
 import logoUrl from "@/assets/logo-homi.jpg";
-import { brand, CONTACT_EMAIL, WHATSAPP_NUMBER, type ServiceId } from "@/content/homi";
+import { brand, CONTACT_EMAIL, PHONE_NUMBER, WHATSAPP_NUMBER, type ServiceId } from "@/content/homi";
 import { serviceMessage, waLink } from "@/lib/whatsapp";
 
 const nav = [
   { to: "/", label: "Inicio" },
   { to: "/servicios", label: "Servicios" },
-  { to: "/planes", label: "Planes" },
   { to: "/familias", label: "Para familias" },
   { to: "/sobre-homi", label: "Sobre HOMI" },
   { to: "/contacto", label: "Contacto" },
@@ -83,7 +82,8 @@ export function SiteFooter() {
         <div className="space-y-3 text-sm">
           <h2 className="font-display text-lg text-sun">Contacto</h2>
           <p>WhatsApp: {WHATSAPP_NUMBER ? `+${WHATSAPP_NUMBER}` : <span className="pending-tag">PENDIENTE: número</span>}</p>
-          <p>Correo: {CONTACT_EMAIL || <span className="pending-tag">PENDIENTE: correo</span>}</p>
+          <p>Teléfono: <a href={`tel:+${PHONE_NUMBER}`} className="underline hover:text-sun">+{PHONE_NUMBER}</a></p>
+          <p>Correo: <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-sun">{CONTACT_EMAIL}</a></p>
           <WhatsAppButton />
           <p className="pt-2"><Link to="/legal" className="underline hover:text-sun">Aviso legal · Privacidad · Cookies · Condiciones</Link></p>
           <p className="text-xs opacity-70">Datos fiscales: <span className="pending-tag">PENDIENTE</span></p>

@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FamiliasRouteImport } from './routes/familias'
 import { Route as LegalRouteImport } from './routes/legal'
-import { Route as PlanesRouteImport } from './routes/planes'
 import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as SobreHomiRouteImport } from './routes/sobre-homi'
 
@@ -37,11 +36,6 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlanesRoute = PlanesRouteImport.update({
-  id: '/planes',
-  path: '/planes',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServiciosRoute = ServiciosRouteImport.update({
   id: '/servicios',
   path: '/servicios',
@@ -58,7 +52,6 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/familias': typeof FamiliasRoute
   '/legal': typeof LegalRoute
-  '/planes': typeof PlanesRoute
   '/servicios': typeof ServiciosRoute
   '/sobre-homi': typeof SobreHomiRoute
 }
@@ -67,7 +60,6 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/familias': typeof FamiliasRoute
   '/legal': typeof LegalRoute
-  '/planes': typeof PlanesRoute
   '/servicios': typeof ServiciosRoute
   '/sobre-homi': typeof SobreHomiRoute
 }
@@ -77,36 +69,21 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/familias': typeof FamiliasRoute
   '/legal': typeof LegalRoute
-  '/planes': typeof PlanesRoute
   '/servicios': typeof ServiciosRoute
   '/sobre-homi': typeof SobreHomiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/contacto'
-    | '/familias'
-    | '/legal'
-    | '/planes'
-    | '/servicios'
-    | '/sobre-homi'
+    '/' | '/contacto' | '/familias' | '/legal' | '/servicios' | '/sobre-homi'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/contacto'
-    | '/familias'
-    | '/legal'
-    | '/planes'
-    | '/servicios'
-    | '/sobre-homi'
+  to: '/' | '/contacto' | '/familias' | '/legal' | '/servicios' | '/sobre-homi'
   id:
     | '__root__'
     | '/'
     | '/contacto'
     | '/familias'
     | '/legal'
-    | '/planes'
     | '/servicios'
     | '/sobre-homi'
   fileRoutesById: FileRoutesById
@@ -116,7 +93,6 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   FamiliasRoute: typeof FamiliasRoute
   LegalRoute: typeof LegalRoute
-  PlanesRoute: typeof PlanesRoute
   ServiciosRoute: typeof ServiciosRoute
   SobreHomiRoute: typeof SobreHomiRoute
 }
@@ -151,13 +127,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/planes': {
-      id: '/planes'
-      path: '/planes'
-      fullPath: '/planes'
-      preLoaderRoute: typeof PlanesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/servicios': {
       id: '/servicios'
       path: '/servicios'
@@ -180,7 +149,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   FamiliasRoute: FamiliasRoute,
   LegalRoute: LegalRoute,
-  PlanesRoute: PlanesRoute,
   ServiciosRoute: ServiciosRoute,
   SobreHomiRoute: SobreHomiRoute,
 }

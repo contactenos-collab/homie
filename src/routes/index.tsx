@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeartHandshake, Clock, ShieldCheck, Lightbulb } from "lucide-react";
 import { benefits, brand, heroImage } from "@/content/homi";
 import { meta, WhatsAppButton } from "@/components/site";
-import { ServiceCards, HowItWorks, CtaBand, PlanCards, PricesPendingNotice } from "@/components/sections";
+import { ServiceCards, HowItWorks, CtaBand } from "@/components/sections";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -66,14 +66,6 @@ function Index() {
         <Link to="/servicios" className="btn btn-outline mt-8">Ver todos los servicios</Link>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-20">
-        <h2 className="text-3xl font-semibold md:text-4xl">Planes mensuales para despreocuparte</h2>
-        <p className="mt-2 mb-6 text-muted-foreground">Un plan fijo para tu piso o servicios puntuales cuando los necesites.</p>
-        <div className="mb-6"><PricesPendingNotice /></div>
-        <PlanCards />
-        <Link to="/planes" className="btn btn-outline mt-8">Ver planes y precios</Link>
-      </section>
-
       <section className="mx-auto mt-20 grid max-w-6xl gap-6 px-4 md:grid-cols-2">
         <div className="rounded-3xl bg-navy p-8 text-navy-foreground shadow-xl">
           <h2 className="text-2xl font-semibold text-sun">Para familias: tranquilidad aunque estéis lejos</h2>
@@ -89,7 +81,7 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-4 pt-20">
         <h2 className="text-3xl font-semibold md:text-4xl">Cómo solicitar un servicio, en 3 pasos</h2>
-        <p className="mt-2 mb-8 text-muted-foreground">Sin formularios largos: todo se confirma por WhatsApp.</p>
+        <p className="mt-2 mb-8 text-muted-foreground">Por la web, por WhatsApp o llamándonos: tú eliges.</p>
         <HowItWorks />
       </section>
 

@@ -2,13 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { meta, PageHero, WhatsAppButton } from "@/components/site";
-import { faqs, neighborhoods, services } from "@/content/homi";
+import { faqs, neighborhoods, PHONE_NUMBER, services } from "@/content/homi";
 import { bookingMessage, waLink, type BookingData } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/contacto")({
   head: () => meta(
     "Solicitar servicio para estudiantes en Pamplona | HOMI",
-    "Cuéntanos qué necesitas y te enviamos presupuesto y disponibilidad por WhatsApp. Preguntas frecuentes de HOMI Pamplona.",
+    "Cuéntanos qué necesitas y te respondemos por WhatsApp o teléfono. Preguntas frecuentes de HOMI Pamplona.",
     "/contacto",
   ),
   component: Contacto,
@@ -66,7 +66,7 @@ function Contacto() {
   return (
     <>
       <PageHero eyebrow="Contacto" title="Solicita tu servicio">
-        Rellena el formulario y se abrirá WhatsApp con tu solicitud. Te responderemos con presupuesto y disponibilidad; la reserva no queda confirmada hasta entonces.
+        Rellena el formulario y se abrirá WhatsApp con tu solicitud. También puedes llamarnos al +{PHONE_NUMBER}. Te responderemos con disponibilidad y condiciones; la reserva no queda confirmada hasta entonces.
       </PageHero>
       <section className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 lg:grid-cols-[3fr_2fr]">
         <form onSubmit={onSubmit} noValidate className="card-soft grid gap-4 p-6 sm:grid-cols-2 md:p-8">
@@ -74,7 +74,7 @@ function Contacto() {
           <label className="block text-sm font-bold text-navy">Teléfono *<input name="telefono" type="tel" autoComplete="tel" className={field} /><Err n="telefono" /></label>
           <label className="block text-sm font-bold text-navy sm:col-span-2">Correo (opcional)<input name="email" type="email" autoComplete="email" className={field} /><Err n="email" /></label>
           <Sel n="tipo" label="Soy" opts={["Estudiante", "Padre / madre", "Otro"]} />
-          <Sel n="servicio" label="Servicio" opts={[...services.map((s) => `${s.name} — ${s.tagline}`), "Plan mensual", "No lo sé, necesito orientación"]} />
+          <Sel n="servicio" label="Servicio" opts={[...services.map((s) => `${s.name} — ${s.tagline}`), "No lo sé, necesito orientación"]} />
           <Sel n="barrio" label="Barrio de Pamplona" opts={neighborhoods} />
           <label className="block text-sm font-bold text-navy">Fecha deseada *<input name="fecha" type="date" className={field} /><Err n="fecha" /></label>
           <Sel n="horario" label="Horario" opts={["Mañana", "Mediodía", "Tarde", "Flexible"]} />
@@ -96,7 +96,10 @@ function Contacto() {
           <div className="rounded-3xl bg-navy p-6 text-navy-foreground">
             <h2 className="text-xl font-semibold text-sun">¿Prefieres escribir directamente?</h2>
             <p className="mt-2 text-sm">Cuéntanos qué necesitas por WhatsApp.</p>
-            <WhatsAppButton className="mt-4" />
+            <div className="mt-4 flex flex-wrap gap-3">
+              <WhatsAppButton />
+              <a href={`tel:+${PHONE_NUMBER}`} className="btn btn-accent">Llamar al +{PHONE_NUMBER}</a>
+            </div>
           </div>
         </aside>
       </section>
