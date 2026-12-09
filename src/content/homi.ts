@@ -156,8 +156,10 @@ export const faqs: { q: string; a: string | null }[] = [
     q: "¿Qué pasa si necesito cancelar?",
     a: "Si no cancelas con una semana de margen, se cobrará una penalización.",
   },
-  { q: "¿Cómo gestionáis las llaves y el acceso al piso?", a: null },
-  { q: "¿Los productos de limpieza están incluidos?", a: null },
+  {
+    q: "¿Cómo gestionáis las llaves y el acceso al piso?",
+    a: "Guardamos una copia de la llave de cada estudiante para facilitar el servicio y organizar mejor las rutas.",
+  },
 ];
 
 export const neighborhoods = [
