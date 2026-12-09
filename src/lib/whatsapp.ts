@@ -12,8 +12,16 @@ export function serviceMessage(serviceName?: string) {
 }
 
 export type BookingData = {
-  nombre: string; telefono: string; email: string; tipo: string; servicio: string;
-  barrio: string; fecha: string; horario: string; frecuencia: string; descripcion: string;
+  nombre: string;
+  telefono: string;
+  email: string;
+  tipo: string;
+  servicio: string;
+  barrio: string;
+  fecha: string;
+  horario: string;
+  frecuencia: string;
+  descripcion: string;
 };
 
 export function bookingMessage(d: BookingData) {
@@ -29,6 +37,8 @@ export function bookingMessage(d: BookingData) {
     `• Horario: ${d.horario}`,
     `• Frecuencia: ${d.frecuencia}`,
     d.descripcion && `• Detalles: ${d.descripcion}`,
-    "Quedo a la espera de presupuesto y disponibilidad. ¡Gracias!",
-  ].filter(Boolean).join("\n");
+    "Quedo a la espera de vuestra respuesta con disponibilidad y condiciones. ¡Gracias!",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }

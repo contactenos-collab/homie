@@ -72,8 +72,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.92 0.01 250);
-  --input: oklch(0.88 0.015 250);
-  --ring: oklch(0.71 0.19 50);
+  --input: oklch(0.62 0.03 250); /* borde de campos: ≥3:1 sobre blanco (WCAG 1.4.11) */
+  --ring: #BF4A00; /* foco: 5:1 sobre blanco; en fondos azul marino se usa --sun (ver regla más abajo) */
   --shadow-card: 0 10px 30px -14px color-mix(in oklab, var(--navy) 35%, transparent);
 }
 
@@ -91,6 +91,8 @@
   h2 { font-weight: 600; }
   p { text-wrap: pretty; line-height: 1.65; }
   main a:not(.btn):focus-visible, footer a:focus-visible, header a:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: .5rem; }
+  /* Sobre azul marino el foco naranja oscuro no llega a 3:1; usamos el amarillo (8,8:1). */
+  footer, .bg-navy { --ring: var(--sun); }
   section + section { scroll-margin-top: 5rem; }
 }
 

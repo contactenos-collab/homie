@@ -97,7 +97,7 @@ export const services: {
     description: "Combinamos servicios según lo que necesitáis tú o tu piso.",
     items: [
       "Servicios personalizados",
-      "Planes para pisos compartidos",
+      "Servicios para pisos compartidos",
       "Atención semanal o mensual",
       "Combinación de servicios",
     ],
@@ -138,7 +138,7 @@ export const faqs: { q: string; a: string | null }[] = [
   },
   {
     q: "¿Podemos compartir el coste entre compañeros de piso?",
-    a: "Sí, siempre que todos los compañeros estén de acuerdo con el pack que quieran contratar.",
+    a: "Sí, siempre que todos los compañeros estén de acuerdo con el servicio que quieran contratar.",
   },
   {
     q: "¿Pueden contratar mis padres el servicio?",
