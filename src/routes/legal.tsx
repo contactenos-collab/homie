@@ -7,8 +7,8 @@ export const Route = createFileRoute("/legal")({
     <>
       <PageHero eyebrow="Información legal" title="Aviso legal, privacidad y condiciones" />
       <section className="mx-auto max-w-3xl space-y-8 px-4 pt-12">
-        {["Aviso legal y datos fiscales", "Política de privacidad", "Política de cookies", "Condiciones del servicio", "Condiciones del servicio"].map((t, i, todos) => (
-          <div key={`${t}-${i}`} id={todos.indexOf(t) === i ? t : undefined}>
+        {["Aviso legal y datos fiscales", "Política de privacidad", "Política de cookies", "Condiciones del servicio"].map((t) => (
+          <div key={t} id={t}>
             <h2 className="text-2xl font-semibold">{t}</h2>
             <p className="mt-2"><span className="pending-tag">PENDIENTE</span> Texto a redactar y revisar según la normativa aplicable antes de publicar.</p>
           </div>
